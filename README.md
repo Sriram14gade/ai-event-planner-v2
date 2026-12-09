@@ -21,7 +21,7 @@ public/
     style.css                Responsive dark operations dashboard
     app.js                   Vanilla JavaScript, rules, simulator, and local persistence
 netlify/
-  functions/agents.js         Validated server-side optional Gemini review
+  functions/agents.mjs        Validated server-side optional Gemini review
 netlify.toml                 Netlify publish, Functions, and response headers
 prompts/
   master-prompt.md            Shared three-specialist review brief

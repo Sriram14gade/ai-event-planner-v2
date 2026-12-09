@@ -1,6 +1,13 @@
+# EVENTMATE 360 is a static app in public/eventmate plus one Netlify Function.
+# The Next.js files in app/ are only a v0 preview wrapper and are not built here,
+# so the build command is a no-op and the auto-installed Next.js runtime is skipped.
 [build]
+  command = "echo 'No build step required: publishing static app from public/eventmate'"
   publish = "public/eventmate"
   functions = "netlify/functions"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [[headers]]
   for = "/*"
