@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <meta name="description" content="Plan, challenge, and improve your event with EVENTMATE 360.">
+  <title>EVENTMATE 360 — Event operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Eventmate home"><span class="brand-mark">E</span><span>EVENTMATE <b>360</b></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-nav="overview">Overview</a>
+        <a class="nav-link" href="#plan" data-nav="plan">Event plan</a>
+        <a class="nav-link" href="#agents" data-nav="agents">Agent reports</a>
+        <a class="nav-link" href="#simulator" data-nav="simulator">What-if simulator</a>
+      </nav>
+      <div class="workspace-label events-label">SAVED EVENTS</div>
+      <div class="event-list" id="event-list" aria-label="Saved events"></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><div><strong>Planning mode</strong><small>Rule-based · Private on this device</small></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">E</span>EVENTMATE <b>360</b></div><div class="breadcrumb">Workspace <span>/</span> <strong>Event operations</strong></div><div class="top-actions"><span class="saved-label" id="saved-label">All changes saved</span><button class="secondary-button small" id="export-button" type="button" title="Print or export the current event plan" aria-label="Print or export the current event plan">Print</button><button class="primary-button small" id="new-event-top" type="button">+ New event</button></div></header>
+      <div class="content-wrap">
+        <section class="page-heading" id="overview"><div><div class="eyebrow"><span class="eyebrow-line"></span>EVENT OPERATIONS CENTER</div><h1>Plan it. Challenge it. <span>Fix it.</span></h1><p>One shared plan. Three specialists. Fewer day-of surprises.</p></div><button class="text-button" id="reset-demo" type="button">Reset demo data</button></section>
+        <section class="welcome-strip" id="empty-state"><div class="welcome-copy"><span class="strip-kicker">YOUR EVENT, UNDER CONTROL</span><h2>Make the plan before the pressure.</h2><p>Build a realistic run-of-show, give every task an owner, and stress-test your budget before event day.</p><button class="primary-button" id="create-first" type="button">Create your first event <span>→</span></button></div><div class="strip-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">360</div><span class="orbit-label label-a">PLAN</span><span class="orbit-label label-b">AUDIT</span><span class="orbit-label label-c">ADAPT</span></div></section>
+        <section class="dashboard hidden" id="dashboard">
+          <div class="event-banner"><div><div class="event-meta"><span class="live-dot"></span><span id="event-type-label">COLLEGE FEST</span><span class="meta-divider">/</span><span id="event-date-label">—</span></div><h2 id="event-title">—</h2><div class="event-subline"><span id="event-venue">—</span><span>·</span><span id="event-guests">— guests</span><span>·</span><span id="event-duration">— hours</span></div></div><div class="event-controls"><button class="secondary-button" id="edit-event" type="button">Edit details</button><button class="icon-button danger-button" id="delete-event" type="button" aria-label="Delete current event" title="Delete event">×</button></div></div>
+          <div class="metric-grid" id="metrics"></div>
+          <div class="section-head"><div><div class="eyebrow">THE SHARED PLAN</div><h2>Operations snapshot</h2></div><button class="primary-button" id="run-agents" type="button">Run all agents</button></div>
+          <div class="agent-grid" id="agent-cards"></div>
+          <section class="panel plan-panel" id="plan"><div class="panel-heading"><div><div class="eyebrow">MASTERmind · RUN OF SHOW</div><h3>Event-day schedule</h3></div><span class="panel-tag" id="schedule-count">0 activities</span></div><div id="schedule-list" class="schedule-list"></div></section>
+          <div class="lower-grid"><section class="panel checklist-panel"><div class="panel-heading"><div><div class="eyebrow">WORKHORSE · GET IT DONE</div><h3>Preparation checklist</h3></div><button class="add-task-button" id="add-task" type="button">＋ Add task</button></div><div class="check-progress"><div class="progress-track"><span id="check-progress-bar"></span></div><span id="check-progress-text">0 / 0 complete</span></div><div id="checklist" class="checklist"></div></section>
+          <section class="panel budget-panel"><div class="panel-heading"><div><div class="eyebrow">WORKHORSE · BUDGET CONTROL</div><h3>Spend plan</h3></div><button class="text-button" id="edit-budget" type="button">Adjust</button></div><div class="budget-total"><div><span>Allocated</span><strong id="allocated-total">₹0</strong></div><div class="budget-remaining"><span>Remaining</span><strong id="remaining-total">₹0</strong></div></div><div class="budget-progress"><div id="budget-progress-bar"></div></div><div id="budget-list" class="budget-list"></div><div class="resource-note" id="resource-note"></div></section></div>
+          <section class="panel risks-panel"><div class="panel-heading"><div><div class="eyebrow">DEVIL’S ADVOCATE · PRE-MORTEM</div><h3>Risk register</h3></div><span class="risk-count" id="risk-count">0 risks</span></div><div id="risk-list" class="risk-list"></div></section>
+          <section class="panel simulator-panel" id="simulator"><div class="simulator-heading"><div><div class="eyebrow">STRESS-TEST THE PLAN</div><h3>What if things change?</h3><p>Adjust the assumptions. See the impact before it hits.</p></div><span class="sim-icon">↗</span></div><div class="sim-controls"><label>Guests<input id="sim-guests" type="number" min="1" max="100000" inputmode="numeric"></label><label>Budget (INR)<input id="sim-budget" type="number" min="1" max="100000000" inputmode="numeric"></label><label>Duration (hours)<input id="sim-duration" type="number" min="1" max="72" step="0.5" inputmode="decimal"></label><button class="primary-button" id="simulate" type="button">Run simulation <span>→</span></button><button class="secondary-button hidden" id="apply-simulation" type="button">Apply revised plan</button></div><div id="simulation-result" class="simulation-result hidden" aria-live="polite"></div></section>
+          <section class="panel agents-panel" id="agents"><div class="panel-heading"><div><div class="eyebrow">THREE SPECIALISTS · ONE EVENT</div><h3>Agent workbench</h3></div><span class="mode-badge" id="mode-badge">RULE-BASED MODE</span></div><div class="agent-tabs" role="tablist"><button class="agent-tab active" data-agent="planner" role="tab" aria-selected="true">MASTERmind</button><button class="agent-tab" data-agent="executor" role="tab" aria-selected="false">WORKHORSE</button><button class="agent-tab" data-agent="auditor" role="tab" aria-selected="false">DEVIL’S ADVOCATE</button></div><div id="agent-report" class="agent-report"></div></section>
+        </section>
+      </div>
+      <footer><span>EVENTMATE 360</span><span>Plan it. Challenge it. Fix it.</span><span>Local-first · Your plans stay on this device</span></footer>
+    </main>
+  </div>
+  <dialog id="event-dialog" class="modal"><form id="event-form" novalidate><div class="modal-head"><div><div class="eyebrow">START WITH THE REALITY</div><h2 id="form-title">Create an event</h2></div><button class="close-button" type="button" data-close aria-label="Close">×</button></div><p class="modal-intro">A practical plan starts with the details that shape it. You can change these later.</p><div class="form-grid"><label class="full-field">Event name<input name="name" required maxlength="80" placeholder="e.g. Spring showcase 2026"><span class="field-error"></span></label><label>Event type<select name="type" required><option value="College Fest">College Fest</option><option value="Workshop">Workshop</option><option value="Birthday">Birthday</option><option value="Conference">Conference</option><option value="Wedding">Wedding</option><option value="Other">Other</option></select></label><label>Event date<input name="date" type="date" required><span class="field-error"></span></label><label>Budget (INR)<input name="budget" type="number" required min="1000" max="100000000" step="500" placeholder="150000"><span class="field-error"></span></label><label>Expected guests<input name="guests" type="number" required min="1" max="100000" placeholder="180"><span class="field-error"></span></label><label>Duration (hours)<input name="duration" type="number" required min="1" max="72" step="0.5" placeholder="6"><span class="field-error"></span></label><label>Venue / location<input name="venue" required maxlength="120" placeholder="Campus auditorium"><span class="field-error"></span></label><label class="full-field">Special requirements <span class="optional-label">OPTIONAL</span><textarea name="requirements" rows="3" maxlength="500" placeholder="Dietary needs, accessibility, equipment, curfew…"></textarea></label></div><div class="form-error" id="form-error" role="alert"></div><div class="modal-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Generate event plan <span>→</span></button></div></form></dialog>
+  <dialog id="task-dialog" class="modal compact-modal"><form id="task-form" novalidate><div class="modal-head"><div><div class="eyebrow">CHECKLIST</div><h2 id="task-form-title">Add a task</h2></div><button class="close-button" type="button" data-task-close aria-label="Close">×</button></div><label>Task name<input name="title" required maxlength="100" placeholder="Confirm sound check"><span class="field-error"></span></label><label>Owner role<input name="owner" required maxlength="50" placeholder="AV lead"></label><label>Due in (days before event)<input name="days" type="number" min="0" max="365" value="7"></label><div class="modal-actions"><button class="secondary-button" type="button" data-task-close>Cancel</button><button class="primary-button" type="submit">Add to checklist</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
